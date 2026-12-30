@@ -7,9 +7,9 @@
   <br />
   <strong>Version: </strong>1.0
   <br />
-  <a href="https://github.com/The-Flynners/Thinkpad-T480s-Hackintosh/releases"><strong>Download now »</strong></a>
+  <a href="https://github.com/The-Flynners/Thinkpad-T480s-Hackintosh-With-Touch/releases"><strong>Download now »</strong></a>
   <br />
-  <a href="https://github.com/The-Flynners/Thinkpad-T480s-Hackintosh/issues">Report a Bug</a>
+  <a href="https://github.com/The-Flynners/Thinkpad-T480s-Hackintosh-With-Touch/issues">Report a Bug</a>
 </p>
 <br/>
 
@@ -62,12 +62,12 @@ These are the hardware components of my ThinkPad T480s. This OpenCore configurat
 * [AppleALC](https://github.com/acidanthera/AppleALC/releases) & `SimpleHDA` => Native audio support
 * [itlwm](https://github.com/OpenIntelWireless/itlwm/releases) => Intel Wi-Fi support (requires HeliPort)
 * [IntelBluetoothFirmware](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/releases), `IntelBTPatcher` & [BlueToolFixup](https://github.com/acidanthera/BrcmPatchRAM/releases) => Intel Bluetooth support
-* `IntelMausiEthernet` => Intel Gigabit Ethernet support
+* [IntelMausiEthernet](https://github.com/CloverHackyColor/IntelMausiEthernet) => Intel Ethernet LAN driver for macOS
 * [NVMeFix](https://github.com/acidanthera/NVMeFix/releases) => Improved NVMe power management & compatibility
 * [RestrictEvents](https://github.com/acidanthera/RestrictEvents/releases) => Blocks unwanted processes & handles compatibility patches
 * [VoodooPS2Controller](https://github.com/acidanthera/VoodooPS2/releases) => Keyboard, TrackPoint & Touchpad
 * [VoodooI2C](https://github.com/VoodooI2C/VoodooI2C/releases) (`VoodooI2CHID`) & `AlpsHID` => I2C Touchscreen & HID input support
-* `BrightnessKeys` => Native brightness shortcut keys
+* [BrightnessKeys](https://github.com/acidanthera/BrightnessKeys) => Handler for brightness keys without DSDT patches (requires `Lilu`)
 * [USBToolBox](https://github.com/USBToolBox/kext/releases) (`UTBDefault`) & `XHCI-unsupported` => USB port support
 * [RealtekCardReader](https://github.com/0xFireWolf/RealtekCardReader/releases) & `RealtekCardReaderFriend` => Built-in SD Card Reader support
 
