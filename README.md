@@ -16,10 +16,12 @@
 # 📝 Basic Information
 * **Build Tool:** Generated with [OpCore-Simplify](https://github.com/lzhoang2801/OpCore-Simplify)
 * **Variant:** Lenovo ThinkPad T480s — Touchscreen Edition (I2C)
+* **Tested OS:** macOS 26 Tahoe
+* **SMBIOS:** `MacBookPro15,2`
 * **Note on Power & Sleep:** The `OC/ACPI` directory is currently clean/empty, so **Sleep** does not work out of the box yet. Adding custom SSDTs (`SSDT-PLUG`, `SSDT-EC-USBX`) and a dedicated USB map is recommended for proper sleep support.
 
 # ⚙️ Configuration
-* The EFI is almost ready to go; you will just need to generate a unique SMBIOS (`MLB`, `ROM`, `SystemSerialNumber`, `SystemUUID`) for your device using [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) before booting.
+* The EFI is almost ready to go; you will just need to generate a unique SMBIOS (`MLB`, `ROM`, `SystemSerialNumber`, `SystemUUID`) for `MacBookPro15,2` using [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) before booting.
 * Ensure only **one** instance of `VoodooInput.kext` is enabled (`Enabled = True`) in `config.plist` (either inside `VoodooI2C` or `VoodooPS2Controller`, not both).
 
 # ⭐️ Warning
