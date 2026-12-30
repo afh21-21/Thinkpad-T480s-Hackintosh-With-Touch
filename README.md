@@ -7,9 +7,9 @@
   <br />
   <strong>Version: </strong>1.0
   <br />
-  <a href="https://github.com/The-Flynners/Thinkpad-T480s-Hackintosh-With-Touch/releases"><strong>Download now »</strong></a>
+  <a href="https://github.com/afh21-21/Thinkpad-T480s-Hackintosh-With-Touch/releases"><strong>Download now »</strong></a>
   <br />
-  <a href="https://github.com/The-Flynners/Thinkpad-T480s-Hackintosh-With-Touch/issues">Report a Bug</a>
+  <a href="https://github.com/afh21-21/Thinkpad-T480s-Hackintosh-With-Touch/issues">Report a Bug</a>
 </p>
 <br/>
 
