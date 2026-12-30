@@ -1,19 +1,52 @@
-# Lenovo ThinkPad T480s (Touchscreen) — OpenCore EFI
+# Lenovo ThinkPad T480s (Touchscreen) - OpenCore Config
+(Almost) Fully working OpenCore configuration to run macOS on the Lenovo ThinkPad T480s (Touchscreen Edition), generated and customized using [OpCore-Simplify](https://github.com/lzhoang2801/OpCore-Simplify).
 
-OpenCore EFI configuration built specifically for the **Lenovo ThinkPad T480s (Touchscreen Edition)**, generated and customized using [OpCore-Simplify](https://github.com/lzhoang2801/OpCore-Simplify).
+<p align="center">
+  <br/>
+  <strong>Status: Maintained</strong>
+  <br />
+  <strong>Version: </strong>1.0
+  <br />
+  <a href="https://github.com/The-Flynners/Thinkpad-T480s-Hackintosh/releases"><strong>Download now »</strong></a>
+  <br />
+  <a href="https://github.com/The-Flynners/Thinkpad-T480s-Hackintosh/issues">Report a Bug</a>
+</p>
+<br/>
 
-> **Security Note:** Please generate your own unique SMBIOS (`MLB`, `ROM`, `SystemSerialNumber`, `SystemUUID`) using [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) before using this EFI.
+# 📝 Basic Information
+* **Build Tool:** Generated with [OpCore-Simplify](https://github.com/lzhoang2801/OpCore-Simplify)
+* **Variant:** Lenovo ThinkPad T480s — Touchscreen Edition (I2C)
+* **Note on Power & Sleep:** The `OC/ACPI` directory is currently clean/empty, so **Sleep** does not work out of the box yet. Adding custom SSDTs (`SSDT-PLUG`, `SSDT-EC-USBX`) and a dedicated USB map is recommended for proper sleep support.
 
-## 💻 Hardware Specifications
-| Component | Details |
+# ⚙️ Configuration
+* The EFI is almost ready to go; you will just need to generate a unique SMBIOS (`MLB`, `ROM`, `SystemSerialNumber`, `SystemUUID`) for your device using [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) before booting.
+* Ensure only **one** instance of `VoodooInput.kext` is enabled (`Enabled = True`) in `config.plist` (either inside `VoodooI2C` or `VoodooPS2Controller`, not both).
+
+# ⭐️ Warning
+* Always back up your working EFI before making any changes or updating macOS.
+* Feel free to open an issue or submit a pull request to help improve sleep and ACPI support!
+
+# 💻 My Hardware
+
+These are the hardware components of my ThinkPad T480s. This OpenCore configuration **should** still work on similar T480s configurations, especially touchscreen models.
+
+| Category | Component |
 | :--- | :--- |
 | **Model** | Lenovo ThinkPad T480s (Touchscreen Edition) |
-| **Display** | FHD Touchscreen (I2C) |
-| **Ethernet** | Intel Ethernet |
-| **Wi-Fi & BT** | Intel Wireless (`itlwm` / IntelBluetooth) |
-| **Card Reader** | Realtek Card Reader |
+| **CPU** | Intel® Core™ i5-8350U (4C/8T, 1.70 GHz – 3.60 GHz, vPro) |
+| **GPU** | Intel® UHD Graphics 620 |
+| **Memory** | 16 GB DDR4 2400 MHz (8 GB On-board + 8 GB SODIMM) |
+| **Storage** | 256 GB M.2 NVMe PCIe Gen3 x4 SSD |
+| **Display** | 14.0" FHD (1920x1080) IPS Touchscreen (I2C, Glass Panel) |
+| **Ethernet** | Intel® Ethernet Connection I219-V (Gigabit LAN) |
+| **Wi-Fi & BT** | Intel® Dual Band Wireless-AC 8265 (Wi-Fi 802.11ac + BT 4.2/5.0) |
+| **WWAN** | Fibocom L850-GL 4G LTE-A Cat9 (M.2) |
+| **Card Reader** | Realtek Full-Size SD Card Reader |
+| **Input** | Backlit Keyboard, TrackPoint, Precision Touchpad & I2C Touchscreen |
+| **Ports** | 1x Thunderbolt™ 3, 1x USB-C 3.1 Gen 1, 2x USB-A 3.1 Gen 1, HDMI 1.4b, RJ-45, 3.5mm Audio |
 
-## ⚙️ Drivers & Kexts
+# ⚙️ Kexts & Drivers Used
+
 ### Drivers
 * `apfs_aligned.efi`
 * `HfsPlus.efi`
@@ -21,37 +54,56 @@ OpenCore EFI configuration built specifically for the **Lenovo ThinkPad T480s (T
 * `ResetNvramEntry.efi`
 
 ### Kexts
-* **Core & Graphics:** `Lilu`, `WhateverGreen`, `RestrictEvents`, `NVMeFix`
-* **SMC & Power:** `VirtualSMC`, `SMCBatteryManager`, `SMCLightSensor`, `SMCProcessor`, `SMCSuperIO`, `ECEnabler`, `YogaSMC`
-* **Input & Touch:** `VoodooPS2Controller`, `VoodooI2C` + `VoodooI2CHID`, `AlpsHID`, `BrightnessKeys`
-* **Audio:** `AppleALC`, `SimpleHDA`
-* **Network & BT:** `IntelMausiEthernet`, `itlwm`, `IntelBluetoothFirmware`, `IntelBTPatcher`, `BlueToolFixup`
-* **USB & Card Reader:** `USBToolBox` + `UTBDefault`, `XHCI-unsupported`, `RealtekCardReader`, `RealtekCardReaderFriend`
+* [Lilu](https://github.com/acidanthera/Lilu/releases) => Core patching framework
+* [WhateverGreen](https://github.com/acidanthera/WhateverGreen/releases) => Intel UHD 620 graphics patching
+* [VirtualSMC](https://github.com/acidanthera/VirtualSMC/releases) => Emulates the SMC chip (`SMCBatteryManager`, `SMCLightSensor`, `SMCProcessor`, `SMCSuperIO`)
+* [ECEnabler](https://github.com/1Revenger1/ECEnabler/releases) => Battery status reading without ACPI battery patches
+* [YogaSMC](https://github.com/zhen-zen/YogaSMC/releases) => ThinkPad SMC features & fan/sensor monitoring
+* [AppleALC](https://github.com/acidanthera/AppleALC/releases) & `SimpleHDA` => Native audio support
+* [itlwm](https://github.com/OpenIntelWireless/itlwm/releases) => Intel Wi-Fi support (requires HeliPort)
+* [IntelBluetoothFirmware](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/releases), `IntelBTPatcher` & [BlueToolFixup](https://github.com/acidanthera/BrcmPatchRAM/releases) => Intel Bluetooth support
+* `IntelMausiEthernet` => Intel Gigabit Ethernet support
+* [NVMeFix](https://github.com/acidanthera/NVMeFix/releases) => Improved NVMe power management & compatibility
+* [RestrictEvents](https://github.com/acidanthera/RestrictEvents/releases) => Blocks unwanted processes & handles compatibility patches
+* [VoodooPS2Controller](https://github.com/acidanthera/VoodooPS2/releases) => Keyboard, TrackPoint & Touchpad
+* [VoodooI2C](https://github.com/VoodooI2C/VoodooI2C/releases) (`VoodooI2CHID`) & `AlpsHID` => I2C Touchscreen & HID input support
+* `BrightnessKeys` => Native brightness shortcut keys
+* [USBToolBox](https://github.com/USBToolBox/kext/releases) (`UTBDefault`) & `XHCI-unsupported` => USB port support
+* [RealtekCardReader](https://github.com/0xFireWolf/RealtekCardReader/releases) & `RealtekCardReaderFriend` => Built-in SD Card Reader support
 
-## 📊 Status
+## Status
 
-### ✅ What's Working
-- [x] Touchscreen (I2C)
-- [x] Trackpad, TrackPoint & Keyboard
-- [x] Intel Wi-Fi & Bluetooth (`itlwm` / HeliPort)
-- [x] Ethernet
-- [x] Audio (Speakers & Headphone Jack)
-- [x] Brightness & Volume Keys
-- [x] Battery Percentage & Power Info
-- [x] Card Reader
-- [x] USB Ports
+<details>
+<summary><strong>✅ What's working</strong></summary>
+<br/>
 
-### ⚠️ What's Not Working
-- [ ] **Safari DRM** (Use Chrome/Firefox for Netflix, Apple TV+, etc.)
-- [ ] **AirDrop & Continuity** (Intel Wi-Fi hardware limitation)
-- [ ] **Fingerprint Reader** (Disabled in BIOS)
-- [ ] **Sleep** (Currently not working properly)
+- [X] Touchscreen (I2C)
+- [X] TrackPoint, Touchpad & Backlit Keyboard
+- [X] Intel Wi-Fi & Bluetooth (`itlwm` + HeliPort)
+- [X] Brightness & Volume Control Keys
+- [X] Battery Information & Percentage
+- [X] Audio (Headphone Jack & Internal Speakers)
+- [X] USB Ports & Built-in Camera
+- [X] Graphics Acceleration (Intel UHD 620)
+- [X] Ethernet (RJ-45)
+- [X] SD Card Reader
+- [X] HDMI & USB-C Display Output
+- [X] Dualbooting Windows / Linux (with OpenCore)
 
-## 📝 Configuration Notes
-* The `OC/ACPI` directory is currently empty. If you want to fix **Sleep**, consider adding proper SSDTs (`SSDT-PLUG`, `SSDT-EC-USBX`) and creating a custom USB map to replace `UTBDefault.kext`.
-* Both `VoodooI2C` and `VoodooPS2Controller` include `VoodooInput.kext` inside their `PlugIns/` folders. Ensure only **one** instance is enabled (`Enabled = True`) in `config.plist`.
+</details>
 
-## 🙏 Credits
-* [Acidanthera](https://github.com/acidanthera) for OpenCore and kexts.
+<details>
+<summary><strong>⚠️ What's not working</strong></summary>
+<br/>
+
+- [ ] Safari DRM
+- [ ] AirDrop & Continuity
+- [ ] Fingerprint Reader (Disabled in BIOS)
+- [ ] Sleep
+
+</details>
+
+## Credits
+* [Acidanthera](https://github.com/acidanthera) for OpenCore and essential kexts.
 * [lzhoang2801](https://github.com/lzhoang2801/OpCore-Simplify) for **OpCore-Simplify**.
 * [Dortania](https://dortania.github.io/OpenCore-Install-Guide/) for the OpenCore Install Guide.
